@@ -1,0 +1,25 @@
+{
+  "size": [960, 600],
+  "scenes": [
+    {"id": "turbo", "file": "redcharlie-vQVWIsIBafA-unsplash.jpg", "crop": [0.02, 0.03, 0.96], "hue": [350, 40], "sat": 0.45, "trail": "zoom", "keyline": true, "calm": true},
+    {"id": "kurve", "file": "max-bottinger-kxgHQCY7aBs-unsplash.jpg", "crop": [0.0, 0.05, 1.0], "hue": [335, 20], "sat": 0.45, "trail": -80, "keyline": true},
+    {"id": "flyline", "file": "tim-meyer-6yTAcRpWiYY-unsplash.jpg", "crop": [0.13, 0.23, 0.8], "hue": [340, 20], "sat": 0.5, "trail": 0, "keyline": true},
+    {"id": "ring", "file": "brecht-denil-w-K9Ni_cIoo-unsplash.jpg", "crop": [0.0, 0.21, 1.0], "hue": [350, 30], "sat": 0.6, "trail": -20, "keyline": false},
+    {"id": "gelb", "file": "pavel-keyzik-lWAzPslrano-unsplash.jpg", "crop": [0.1, 0.22, 0.84], "hue": [40, 62], "sat": 0.72, "trail": 0, "keyline": true},
+    {"id": "wald", "file": "louis-meeckers-rKPRxpTe92o-unsplash.jpg", "crop": [0.0, 0.44, 1.0], "hue": [335, 15], "sat": 0.45, "trail": "zoom", "keyline": true, "calm": true},
+    {"id": "pass", "file": "laurent-perren-NeH9w4CdmnA-unsplash.jpg", "crop": [0.0, 0.06, 1.0], "hue": [0, 1], "sat": 2.0, "trail": 180, "keyline": true},
+    {"id": "box", "file": "maurice-sahl-YO1i0UDSalM-unsplash.jpg", "crop": [0.14, 0.12, 0.78], "hue": [345, 18], "sat": 0.55, "trail": -28, "keyline": true},
+    {"id": "fluegel", "file": "komorebi-photo-h0EzoULowXI-unsplash.jpg", "crop": [0.0, 0.39, 1.0], "hue": [340, 18], "sat": 0.6, "trail": 0, "keyline": true},
+    {"id": "linie", "file": "mick-waanders-fkEJ3yj1X9Q-unsplash.jpg", "crop": [0.0, 0.29, 1.0], "hue": [0, 1], "sat": 2.0, "trail": -28, "keyline": false, "ink": 4},
+    {"id": "hafen", "file": "josh-berquist-pjxe3p4u5aI-unsplash.jpg", "crop": [0.0, 0.24, 1.0], "hue": [25, 52], "sat": 0.72, "trail": 0, "keyline": true},
+    {"id": "nachtschicht", "file": "tikva-J8EJtp8Hob4-unsplash.jpg", "crop": [0.1, 0.13, 0.76], "hue": [340, 18], "sat": 0.55, "trail": 150, "keyline": true},
+    {"id": "boxengasse", "file": "maurice-sahl-y6ouYMpooyY-unsplash.jpg", "crop": [0.26, 0.24, 0.52], "hue": [340, 45], "sat": 0.65, "trail": 145, "keyline": true},
+    {"id": "werkstor", "file": "robin-le-mee-yvKr1_36NQo-unsplash.jpg", "crop": [0.12, 0.13, 0.76], "hue": [15, 42], "sat": 0.62, "trail": 0, "keyline": true},
+    {"id": "lichtband", "file": "redcharlie-vQVWIsIBafA-unsplash.jpg", "crop": [0.03, 0.28, 0.5], "hue": [350, 40], "sat": 0.45, "trail": "zoom", "keyline": true, "calm": true},
+    {"id": "ideallinie", "file": "max-bottinger-kxgHQCY7aBs-unsplash.jpg", "crop": [0.2, 0.3, 0.42], "hue": [335, 20], "sat": 0.45, "trail": -80, "keyline": true},
+    {"id": "rad", "file": "komorebi-photo-h0EzoULowXI-unsplash.jpg", "crop": [0.3, 0.55, 0.55], "hue": [340, 18], "sat": 0.6, "trail": 0, "keyline": true},
+    {"id": "silhouette", "file": "tim-meyer-6yTAcRpWiYY-unsplash.jpg", "crop": [0.4, 0.38, 0.46], "hue": [340, 20], "sat": 0.5, "trail": 0, "keyline": true},
+    {"id": "flanke", "file": "pavel-keyzik-lWAzPslrano-unsplash.jpg", "crop": [0.38, 0.45, 0.48], "hue": [40, 62], "sat": 0.72, "trail": 0, "keyline": true},
+    {"id": "augen", "file": "laurent-perren-NeH9w4CdmnA-unsplash.jpg", "crop": [0.42, 0.5, 0.46], "hue": [0, 1], "sat": 2.0, "trail": 180, "keyline": true}
+  ]
+}

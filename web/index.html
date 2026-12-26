@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weissach</title>
+<meta name="description" content="An animated wallpaper for Mac, dedicated to the engineers of Weissach.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root { --ground:#0B0D0F; --shade:#2A333A; --tone:#7C8B96; --paper:#EDF1F4; --accent:#FF4A36; --px:3px; }
+  html, body { margin:0; height:100%; overflow:hidden; background:var(--ground); cursor:default; -webkit-user-select:none; user-select:none; }
+  #stage { position:fixed; inset:0; width:100%; height:100%; opacity:0; transition:opacity 1.4s; }
+  .on #stage { opacity:1; }
+
+  #tow { position:fixed; left:0; bottom:15vh; display:flex; align-items:flex-end; visibility:hidden; will-change:transform; }
+  #car { width:calc(76 * var(--px)); height:calc(28 * var(--px)); image-rendering:pixelated; flex:none; }
+  #rope { width:calc(12 * var(--px)); height:var(--px); margin:0 calc(-2 * var(--px)) calc(12 * var(--px)); background:var(--paper); flex:none; }
+  #plate { --c:var(--px); background:var(--paper); color:var(--ground); padding:calc(6 * var(--px)) calc(9 * var(--px)); max-width:min(56vw, 21em); flex:none;
+    font:700 clamp(24px, 2.75vw, 60px)/1.08 "D-DIN", "DIN Alternate", sans-serif; letter-spacing:-.005em; text-wrap:balance; box-sizing:content-box;
+    border-left:calc(4 * var(--px)) solid var(--accent);
+    clip-path:polygon(0 var(--c), var(--c) var(--c), var(--c) 0, calc(100% - var(--c)) 0, calc(100% - var(--c)) var(--c), 100% var(--c),
+      100% calc(100% - var(--c)), calc(100% - var(--c)) calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, var(--c) calc(100% - var(--c)), 0 calc(100% - var(--c))); }
+  [data-mode=light] #plate { color:#14181A; }
+  #words { display:block; width:max-content; max-width:inherit; }
+  #source, #credit, #panel { font:400 12px/1.4 "IBM Plex Mono", ui-monospace, monospace; }
+  #source { display:block; margin-top:.9em; font-size:clamp(11px, .3em, 17px); white-space:pre; }
+  #credit { position:fixed; left:20px; bottom:16px; padding:2px 7px; white-space:pre; background:var(--ground); color:var(--paper); font-size:11px; }
+  [data-mode=light] #credit { background:var(--paper); color:#14181A; }
+
+  /* Controls: browser preview only. The Mac app has a menu instead. */
+  #panel { position:fixed; right:20px; top:20px; width:264px; background:#FBFBFA; color:#0F1513; border:1px solid #B6BEBC; padding:16px; display:none; }
+  .web #panel { display:block; } .web.quiet #panel { display:none; }
+  #panel h1 { font:700 22px/1 "D-DIN", sans-serif; text-transform:uppercase; margin:0 0 14px; padding-left:10px; border-left:6px solid var(--accent); }
+  #panel fieldset { border:0; border-top:1px solid #DBDFDE; margin:0; padding:10px 0 12px; }
+  #panel legend { float:left; width:100%; padding:0 0 8px; color:#5B6865; } #panel legend + * { clear:both; }
+  #swatches { display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; }
+  #panel button { font:inherit; color:inherit; background:#FFF; border:1px solid #7B8885; border-radius:0; padding:6px 8px; min-height:32px; cursor:pointer; }
+  #swatches button { padding:0; aspect-ratio:1; min-height:0; }
+  #panel button:focus-visible { outline:2px solid #2A5FA8; outline-offset:2px; }
+  #panel button[aria-pressed=true] { box-shadow:inset 0 0 0 2px #FFF; outline:2px solid #0F1513; outline-offset:0; }
+  .row { display:flex; gap:6px; } .row button { flex:1; }
+  .row button[aria-pressed=true] { background:#0F1513 !important; color:#FBFBFA !important; box-shadow:none !important; }
+  #panel p { margin:10px 0 0; color:#434F4C; }
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="Animated illustration of sports cars at speed"></canvas>
+<div id="credit"></div>
+<div id="tow"><canvas id="car" width="38" height="14"></canvas><span id="rope"></span><div id="plate"><span id="words"></span><span id="source"></span></div></div>
+
+<div id="panel">
+  <h1>Weissach</h1>
+  <fieldset><legend id="tl">Colour</legend><div id="swatches"></div></fieldset>
+  <fieldset><legend>Appearance</legend><div class="row" data-key="appearance"><button data-v="auto">Auto</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div></fieldset>
+  <fieldset><legend>Senna</legend><div class="row" data-key="quotes"><button data-v="often">Often</button><button data-v="sometimes">Less</button><button data-v="never">Never</button></div></fieldset>
+  <div class="row"><button id="next">Next scene</button><button id="say">Quote</button></div>
+  <p>Press H to hide this panel.</p>
+</div>
+
+<script src="scenes.js"></script>
+<script src="themes.js"></script>
+<script src="quotes.js"></script>
+<script src="credits.js"></script>
+<script src="weissach.js"></script>
+<script>
+(function () {
+  if (window.WEISSACH_HOST) return;
+  var root = document.documentElement, box = document.getElementById("swatches"), W = Weissach;
+  root.classList.add("web");
+  if (/[?&]quiet\b/.test(location.search)) root.classList.add("quiet");
+  var list = [{ id: "spektrum", name: "Spektrum", english: "Drifts through every colour" }, { id: "zufall", name: "Zufall", english: "A new colour each scene" }].concat(W.themes);
+  list.forEach(function (t) {
+    var b = document.createElement("button"), c = t.light;
+    b.title = b.ariaLabel = t.name + " (" + t.english + ")"; b.dataset.id = t.id;
+    if (c) b.style.background = "linear-gradient(135deg," + (t.id === "nacht" ? t.dark[0] : t.id === "schiefer" ? t.dark[2] : c[0]) + " 72%," + t.dark[4] + " 72%)";
+    else b.style.background = t.id === "spektrum" ? "conic-gradient(" + W.themes.slice(1, 8).map(function (x, i) { return x.light[0] + " " + i / 7 * 100 + "% " + (i + 1) / 7 * 100 + "%"; }).join() + ")" : "repeating-linear-gradient(135deg,#14181A 0 4px,#FFF 4px 8px)";
+    b.onclick = function () { W.configure({ theme: t.id }); mark(); };
+    box.appendChild(b);
+  });
+  document.querySelectorAll(".row[data-key]").forEach(function (r) {
+    r.onclick = function (e) { if (!e.target.dataset.v) return; var o = {}; o[r.dataset.key] = e.target.dataset.v; W.configure(o); mark(); };
+  });
+  function mark() {
+    box.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.id === W.config.theme); });
+    var t = list.filter(function (x) { return x.id === W.config.theme; })[0];
+    document.getElementById("tl").textContent = "Colour: " + t.name;
+    document.querySelectorAll(".row[data-key] button").forEach(function (b) { b.setAttribute("aria-pressed", W.config[b.parentNode.dataset.key] === b.dataset.v); });
+  }
+  mark();
+  document.getElementById("next").onclick = function () { W.next(); };
+  document.getElementById("say").onclick = function () { W.quote(); };
+  addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey) return;
+    if (e.key === "h" || e.key === "H") root.classList.toggle("quiet");
+    if (e.key === "n" || e.key === "N") W.next();
+    if (e.key === "q" || e.key === "Q") W.quote();
+  });
+  document.addEventListener("visibilitychange", function () { W.pause(document.hidden); });
+})();
+</script>
+</body>
+</html>
